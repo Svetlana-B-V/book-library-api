@@ -1,7 +1,7 @@
 <?php
 namespace App\Controllers;
 use App\Models\User;
-use App\Core\Auth;
+use App\Core\JWTService;
 
 class AuthController {
     public function login() {
@@ -14,7 +14,9 @@ class AuthController {
             return;
         }
 
-        echo json_encode(['token' => Auth::generateToken($user['id'])]);
+        echo json_encode([
+            'token' => JWTService::generate($user['id'])
+        ]);
     }
 
     public function register() {
@@ -31,6 +33,9 @@ class AuthController {
             password_hash($data['password'], PASSWORD_DEFAULT)
         );
 
-        echo json_encode(['token' => Auth::generateToken($id)]);
+        echo json_encode([
+            'token' => JWTService::generate($id)
+        ]);
+
     }
 }
