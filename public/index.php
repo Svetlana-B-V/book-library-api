@@ -1,7 +1,5 @@
 <?php
-
 require_once '../vendor/autoload.php';
-
 use App\Controllers\AuthController;
 use App\Controllers\BookController;
 use App\Controllers\ExternalController;
